@@ -1,0 +1,161 @@
+<Application x:Class="NewYearLauncher.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             StartupUri="MainWindow.xaml">
+    <Application.Resources>
+        <ResourceDictionary>
+
+            <!-- palette -->
+            <SolidColorBrush x:Key="TextBrush" Color="#EAF3F8"/>
+            <SolidColorBrush x:Key="MutedBrush" Color="#8FB0C4"/>
+            <SolidColorBrush x:Key="GoldBrush" Color="#F7C948"/>
+            <SolidColorBrush x:Key="CyanBrush" Color="#57D1C9"/>
+            <SolidColorBrush x:Key="GreenBrush" Color="#35C26B"/>
+            <SolidColorBrush x:Key="BorderBrush2" Color="#2A5068"/>
+
+            <LinearGradientBrush x:Key="GoldGradient" StartPoint="0,0" EndPoint="1,1">
+                <GradientStop Color="#FFE28A" Offset="0"/>
+                <GradientStop Color="#F7C948" Offset="0.5"/>
+                <GradientStop Color="#E2A21E" Offset="1"/>
+            </LinearGradientBrush>
+            <LinearGradientBrush x:Key="PlayGradient" StartPoint="0,0" EndPoint="1,1">
+                <GradientStop Color="#3EE58A" Offset="0"/>
+                <GradientStop Color="#1FB765" Offset="0.55"/>
+                <GradientStop Color="#129350" Offset="1"/>
+            </LinearGradientBrush>
+            <LinearGradientBrush x:Key="JoinGradient" StartPoint="0,0" EndPoint="1,1">
+                <GradientStop Color="#6FE3DA" Offset="0"/>
+                <GradientStop Color="#33B9C4" Offset="0.6"/>
+                <GradientStop Color="#1F95A8" Offset="1"/>
+            </LinearGradientBrush>
+
+            <!-- primary button -->
+            <Style x:Key="BtnBase" TargetType="Button">
+                <Setter Property="Foreground" Value="#06210F"/>
+                <Setter Property="FontFamily" Value="Segoe UI Semibold"/>
+                <Setter Property="FontSize" Value="15"/>
+                <Setter Property="FontWeight" Value="Bold"/>
+                <Setter Property="Cursor" Value="Hand"/>
+                <Setter Property="Padding" Value="18,12"/>
+                <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="Button">
+                            <Border x:Name="bd" CornerRadius="12" Background="{TemplateBinding Background}"
+                                    Padding="{TemplateBinding Padding}" SnapsToDevicePixels="True">
+                                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"
+                                                  TextElement.Foreground="{TemplateBinding Foreground}"/>
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter TargetName="bd" Property="Opacity" Value="0.86"/>
+                                </Trigger>
+                                <Trigger Property="IsPressed" Value="True">
+                                    <Setter TargetName="bd" Property="Opacity" Value="0.72"/>
+                                </Trigger>
+                                <Trigger Property="IsEnabled" Value="False">
+                                    <Setter TargetName="bd" Property="Opacity" Value="0.4"/>
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+
+            <!-- ghost/small button -->
+            <Style x:Key="BtnGhost" TargetType="Button" BasedOn="{StaticResource BtnBase}">
+                <Setter Property="Background" Value="#1D3A50"/>
+                <Setter Property="Foreground" Value="#DCEBF4"/>
+                <Setter Property="FontSize" Value="12"/>
+                <Setter Property="FontWeight" Value="SemiBold"/>
+                <Setter Property="Padding" Value="14,8"/>
+            </Style>
+
+            <!-- RAM pill (RadioButton) -->
+            <Style x:Key="RamPill" TargetType="RadioButton">
+                <Setter Property="Foreground" Value="#A9C6D8"/>
+                <Setter Property="FontFamily" Value="Segoe UI Semibold"/>
+                <Setter Property="FontSize" Value="12.5"/>
+                <Setter Property="FontWeight" Value="SemiBold"/>
+                <Setter Property="Cursor" Value="Hand"/>
+                <Setter Property="Margin" Value="0,0,8,0"/>
+                <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="RadioButton">
+                            <Border x:Name="bd" CornerRadius="16" Background="#1B3549" Padding="14,7">
+                                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"
+                                                  TextElement.Foreground="{TemplateBinding Foreground}"/>
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsChecked" Value="True">
+                                    <Setter TargetName="bd" Property="Background" Value="#F7C948"/>
+                                    <Setter Property="Foreground" Value="#2A1D03"/>
+                                </Trigger>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter TargetName="bd" Property="Opacity" Value="0.85"/>
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+
+            <!-- dark input -->
+            <Style x:Key="DarkTextBox" TargetType="TextBox">
+                <Setter Property="Background" Value="#08141D"/>
+                <Setter Property="Foreground" Value="#EAF3F8"/>
+                <Setter Property="CaretBrush" Value="#F7C948"/>
+                <Setter Property="SelectionBrush" Value="#3E6C8A"/>
+                <Setter Property="BorderBrush" Value="#2C5670"/>
+                <Setter Property="BorderThickness" Value="1"/>
+                <Setter Property="FontFamily" Value="Segoe UI"/>
+                <Setter Property="FontSize" Value="14"/>
+                <Setter Property="Padding" Value="10,7"/>
+                <Setter Property="VerticalContentAlignment" Value="Center"/>
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="TextBox">
+                            <Border x:Name="bd" CornerRadius="9" Background="{TemplateBinding Background}"
+                                    BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}">
+                                <ScrollViewer x:Name="PART_ContentHost" Margin="{TemplateBinding Padding}"
+                                              VerticalAlignment="Center" Background="Transparent"/>
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsKeyboardFocused" Value="True">
+                                    <Setter TargetName="bd" Property="BorderBrush" Value="#57D1C9"/>
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+
+            <!-- title-bar window buttons -->
+            <Style x:Key="WinBtn" TargetType="Button">
+                <Setter Property="Width" Value="44"/>
+                <Setter Property="Height" Value="36"/>
+                <Setter Property="Background" Value="Transparent"/>
+                <Setter Property="Foreground" Value="#9FC1D4"/>
+                <Setter Property="FontSize" Value="14"/>
+                <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="Button">
+                            <Border x:Name="bd" Background="{TemplateBinding Background}" CornerRadius="8">
+                                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter TargetName="bd" Property="Background" Value="#223D52"/>
+                                    <Setter Property="Foreground" Value="#FFFFFF"/>
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>

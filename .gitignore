@@ -1,0 +1,5 @@
+launcher-cs/bin/
+launcher-cs/obj/
+dist/
+*.user
+.vs/

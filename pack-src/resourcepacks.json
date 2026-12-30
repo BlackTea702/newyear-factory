@@ -1,0 +1,18 @@
+[
+  {
+    "name": "no-snow-grass.zip",
+    "project": "No Snowy Grass (local)",
+    "source": "local",
+    "version": "1.1",
+    "url": "",
+    "note": "Invisible thin snow layers + green grass under snow (full snow blocks and weather particles untouched)"
+  },
+  {
+    "name": "christmas-gui.zip",
+    "project": "Christmas GUI",
+    "source": "modrinth",
+    "version": "5.0",
+    "url": "https://cdn.modrinth.com/data/6HjegJsz/versions/zrckhDZL/FrostGlass-Christmas-1.21.1-bis-26.3-Light-v5.0.zip",
+    "note": "Frosted festive menus, inventories and HUD"
+  }
+]
