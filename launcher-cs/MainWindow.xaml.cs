@@ -379,7 +379,7 @@ public partial class MainWindow : Window
                 }
                 catch (Exception ex) { AppendLog("Не удалось включить ресурспаки: " + ex.Message); }
             }
-            var handle = LauncherCore.Launch(NickBox.Text.Trim(), RamGb, qpKind, qpValue, _cfg.Gc);
+            var handle = LauncherCore.Launch(NickBox.Text.Trim(), RamGb * 1024, qpKind, qpValue, _cfg.Gc);
             _game = handle;
             AppendLog($"Клиент запущен (PID {handle.Process.Id}), память {RamGb} ГБ.");
             if (hosting)
